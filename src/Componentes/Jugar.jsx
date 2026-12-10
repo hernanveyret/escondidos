@@ -18,8 +18,7 @@ const Jugar = ({ db, partidas, dbPartidas }) => {
 
    useEffect(() => {
 
-    if(Object.keys(dbPartidas).length > 0) {
-           
+    if(Object.keys(dbPartidas).length > 0) {           
 
       if(cu === 'crear'){
         const creador = dbPartidas[codigo]?.crear
