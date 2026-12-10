@@ -20,6 +20,7 @@ function App() {
   const [ dbPartidas, setDbPartida ] = useState([])
   const [ juegosGuardados, setJuegosGuardados ] = useState([]);
   const [ idDoc, setIdDoc ] = useState(null);
+  const [ isPausa, setIsPausa ] = useState(null);
 
 
   useEffect(() => {

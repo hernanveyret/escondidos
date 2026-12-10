@@ -67,7 +67,7 @@ const Main = ({ db, partidas, juegosGuardados }) => {
          
           
 <div className="contenedor-juegos-guardados">
-  {juegosGuardados.length > 0 &&
+  {juegosGuardados?.length > 0 &&
     juegosGuardados.map(juego => (
       <Link
         to={`/home/jugar/${juego.cu}/${juego.codigo}`}

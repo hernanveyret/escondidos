@@ -16,11 +16,7 @@ const CrearCuenta = () => {
   const [ abrirOjo, setAbrirOjo ] = useState(false);
   const [ isLoader, setIsLoader ] = useState(false);
 
-  useEffect(() => {
-    if(color) console.log(color)
-  },[color])
-
-  const coloresUser = [
+   const coloresUser = [
     "#0000FF",
     "#FACC15",  
     "#22C55E",  
@@ -51,8 +47,7 @@ const CrearCuenta = () => {
       pass: data.password,
       puntos: 0
     }
-      console.log(nuevoJugador);
-
+     
       const res = await crearCuentaEmail(nuevoJugador);
      if(res.ok){
       setIsLoader(false)

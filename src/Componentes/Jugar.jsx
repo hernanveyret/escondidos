@@ -1,6 +1,8 @@
 import React, { useState, useEffect }  from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { actualizarPartida } from '../firebase/auth.js';
+import { IoMdArrowBack } from "react-icons/io";
+import { IoMdPause } from "react-icons/io";
 import Cruz from './Cruz.jsx';
 import Fantasmas from './Fantasmas.jsx';
 import './jugar.css';
@@ -87,9 +89,7 @@ useEffect(() => {
   },[tablero])
 
 const marcar = async (id, estado, cu)=> {
-
 const conteo = rival.tablero.find(t => t.id === id)
-
 const updateTablero = tablero.map(fila =>
   fila.map(casillero =>
     casillero.id === id
@@ -111,12 +111,13 @@ if(conteo.marcianito === true){
   tablero: updateTablero.flat()
   }))
 }
-
-
 setTablero(updateTablero);
-
 }
 
+const pausarJuaego = () => {
+  console.log(cu)
+  console.log(codigo)
+}
   return (
     <div className='contenedor-jugar'>
       
@@ -126,7 +127,8 @@ setTablero(updateTablero);
         }
         <div
           className='contenedor-codigo'
-        >
+        > 
+        <Link to='/'>< IoMdArrowBack size={25} /> Inicio</Link>
           <div>
             Codigo: { codigo ? codigo : 'Cargando...'}
           </div>
@@ -142,7 +144,7 @@ setTablero(updateTablero);
                 ?
               jugadorActivo?.nombre[0].toUpperCase() + jugadorActivo?.nombre.slice(1)
               :
-              'Cargando...'
+              'Esperando jugador...'
              }             
             </p>
             <div>
@@ -161,7 +163,7 @@ setTablero(updateTablero);
               ?
               rival?.nombre[0].toUpperCase() + rival?.nombre.slice(1)
               :
-              'Cargando...'
+              'Esperando jugador...'
               }
             </p>
             <div>
@@ -217,6 +219,14 @@ setTablero(updateTablero);
             }
 
       </div>
+      <button
+        type='button'
+        className='btn-pausa'
+        onClick={() => { pausarJuaego()}}
+      >
+        <IoMdPause />
+        PAUSA
+      </button>
     </div>
   )
 };

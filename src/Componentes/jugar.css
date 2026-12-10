@@ -21,6 +21,19 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
+  position: relative;
+}
+
+.contenedor-codigo a {
+  color: white;
+  position: absolute;
+  text-decoration: none;
+  left: 0;
+  font-family: var(--font-texto);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
 }
 
 .contenedor-codigo div {
@@ -67,6 +80,27 @@
   color: yellow;
   font-family: var(--font-texto);
   font-size: 18px;
+}
+
+.btn-pausa {
+  padding: 2px 5px;
+  border-radius: 5px;
+  border: 1px solid red;;
+  background: rgb(219, 16, 16);
+  color: white;
+  font-family: var(--font-texto);
+  transition: all 0.3s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+
+.btn-pausa:hover {
+  box-shadow:
+    0 0 8px #ff1a1a,
+    0 0 18px #ff1a1a,
+    0 0 30px rgba(240, 186, 186, 0.9);
 }
 
 @media (max-width: 768px) {

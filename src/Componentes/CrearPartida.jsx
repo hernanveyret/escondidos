@@ -132,6 +132,7 @@ useEffect(() => {
       tablero: tablero.flat(), // convierto el arrray en objeto para que lo reconozca firestore
       ready: true,
       cantidadAcertadas: 10,
+      pausar: false
     }
     console.log(nuevoJuego)
     try {
@@ -152,6 +153,7 @@ useEffect(() => {
       tablero: tablero.flat(), // convierto el arrray en objeto para que lo reconozca firestore
       ready: true,
       cantidadAcertadas: 10,
+      pausar: false
     }
     console.log(nuevoJuego)
     try {
