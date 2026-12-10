@@ -27,6 +27,12 @@
   gap: 10px;
 }
 
+.btn-color-user.seleccionado {
+  outline: 3px solid white;
+  outline-offset: 3px;
+  transform: scale(1.1);
+}
+
 @media (max-width: 768px) {
   .formulario-login {
     width: 90%;

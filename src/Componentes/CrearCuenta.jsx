@@ -101,6 +101,7 @@ const CrearCuenta = () => {
                         <motion.button
                         key={i}
                         type='button'
+                        className={`btn-color-user ${color === c ? 'seleccionado' : ''}`}
                         onClick={() => setColor(c)}
                           style={{
                             width: '30px',
