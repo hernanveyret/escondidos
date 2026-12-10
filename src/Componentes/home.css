@@ -1,0 +1,95 @@
+.contenedor-home {
+  width: 100%;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+
+  background-image: url('/fondo-estrellas.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+header {
+  width: 100%;
+  height: 40px;
+  border: 1px solid black;
+  display: flex;
+  justify-content: center;
+  align-items: center;  
+  position: relative;
+  background: blueviolet;
+  gap: 10px;
+}
+header p {
+  color: white;
+  font-family: var(--font-texto);
+}
+header button {
+  position: absolute;
+  right: 20px;
+  padding: 2px 5px;
+  border-radius: 5px;
+  border: 1px solid red;;
+  background: rgb(219, 16, 16);
+  color: white;
+  font-family: var(--font-texto);
+  transition: all 0.3s ease;
+}
+
+header button:hover {
+  box-shadow:
+    0 0 8px #ff1a1a,
+    0 0 18px #ff1a1a,
+    0 0 30px rgba(240, 186, 186, 0.9);
+}
+
+main {
+  flex: 1;
+  width: 100%;  
+  display: flex;
+  justify-content: center;
+}
+
+
+
+.contenedor-logo {
+  width:30px;
+  height: 30px;
+  position: absolute;
+  right: 20px;
+}
+
+.contenedor-logo img {
+  width: 100%;
+  height: auto;
+  overflow: cover;
+}
+
+footer {
+  width: 100%;
+  border: 1px solid black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  color: white;
+  font-family: var(--font-texto);
+  background: blueviolet;
+}
+
+@media (max-width: 768px ) {
+  header {
+    justify-content: flex-start;
+    padding-left: 10px ;
+  }
+  .contenedor-main {
+    width: 95%;
+     margin: 10px auto;
+  }
+
+  header p {
+    font-size: 13px;
+  }
+}

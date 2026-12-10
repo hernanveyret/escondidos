@@ -1,0 +1,121 @@
+.contenedor-crear-partida {
+  width: 50%;
+  min-width: 0;
+  flex: none;
+  
+  margin: 10px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+ 
+  border-radius: 20px;
+  padding: 15px 0;
+  position: relative;
+}
+
+.contenedor-formulario-crear-partida {
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  font-family: var(--font-texto);
+  color: white;
+  gap: 5px;
+}
+
+.contenedor-formulario-crear-partida form {
+  padding: 10px;
+  width: 90%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: var(--font-texto);
+  gap: 20px;
+}
+
+.input-crear-partida {
+  width: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 9px;
+  border: none;
+  font-size: 16px;
+  outline: none;
+}
+
+.tablero {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 0 auto;
+}
+
+.fila-tablero {
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+  gap: 3px;
+}
+
+.casillero {
+  aspect-ratio: 2 / 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: white;
+  border-radius: 4px;
+}
+
+.casillero--guia {
+  background-color: #e98524;
+}
+
+.casillero--juego {
+  background-color: #252d38;
+  font-size: 0;
+  border: 1px solid #3b4655;
+  cursor: pointer;
+}
+
+.casillero--esquina {
+  background: transparent;
+}
+
+.marciano {
+  width: 25px;
+  height: 25px;
+}
+
+.marcador{
+  font-family: var(--font-texto);
+  text-align: center;
+  font-weight: bold;
+  font-size: 18px;
+  color:rgb(21, 238, 93);
+}
+
+@media (max-width: 768px) {
+  .contenedor-crear-partida {
+    width: 95%;
+  }
+
+  .contenedor-formulario-crear-partida form {
+    width: 100%;
+  }
+
+  .marciano {
+    width: 20px;
+    height: 20px;
+}
+  
+}

@@ -1,0 +1,34 @@
+.contenedor-crear-cuenta {
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+.contenedor-colores {
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;  
+}
+
+.contenedor-colores p {
+  color: white;
+}
+
+.colores-users {
+  width: 100%;
+  height: auto;
+  display: flex;
+  gap: 10px;
+}
+
+@media (max-width: 768px) {
+  .formulario-login {
+    width: 90%;
+  }
+}

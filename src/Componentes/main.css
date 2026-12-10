@@ -1,0 +1,117 @@
+.contenedor-main {
+  width: 50%;
+  min-width: 0;
+  flex: none;
+  
+ 
+  margin: 10px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  border-radius: 20px;
+    
+  padding: 15px 0;
+  position: relative;
+}
+
+.contenedor-puntos {  
+  min-width: 30%;
+  border-radius: 20px;
+  color: white;
+  font-family: var(--font-texto);
+  font-size: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  
+  border: 1px solid yellowgreen;
+   box-shadow:
+    0 0 1px #cdff1a,
+    0 0 2px #ffe81a,
+    0 0 3px rgba(255, 174, 0, 0.7);
+    position: absolute;
+    top: 20px;
+}
+.copa {
+  position: absolute;
+  left: -10px;
+  transform: rotate(-20deg);
+}
+
+.btn-crear-partida {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+  width:40%;
+  height: 40px;
+  background: var(--color-btn-cargar);
+  color: white;
+  border: 1px solid #20DFFF;
+  border-radius: 20px;
+  box-shadow: 0 0 8px rgba(32, 223, 255, 0.3);
+  transition: all 0.3s ease;
+  letter-spacing: 2px;
+  font-size: 20px;
+  font-family: var(--font-texto);
+}
+.btn-crear-partida:hover {
+  box-shadow:
+    0 0 8px #1ae4ff,
+    0 0 16px #1affff,
+    0 0 33px rgba(0, 255, 115, 0.7);
+}
+
+.contenedor-juegos-guardados {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.contenedor-juegos-guardados a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  background: rgba(10, 25, 50, 0.9);
+  border: 1px solid #20DFFF;
+  border-radius: 10px;
+  color: white;
+  text-decoration: none;
+  font-family: var(--font-texto);
+  font-size: 16px;
+  letter-spacing: 1px;
+  box-shadow: 0 0 8px rgba(32, 223, 255, 0.3);
+  transition: 0.25s;
+}
+
+.contenedor-juegos-guardados a span {
+  color: #20DFFF;
+  font-size: 13px;
+}
+
+.contenedor-juegos-guardados a:hover {
+  background: #0879b9;
+  box-shadow:
+    0 0 10px #20DFFF,
+    0 0 22px rgba(32, 223, 255, 0.6);
+  transform: translateY(-3px);
+}
+
+
+
+@media (max-width: 768px) {
+  
+  .contenedor-puntos {
+    width: 90%;
+  }
+  .btn-crear-partida {
+    width: 90%;
+  }
+}

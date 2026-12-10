@@ -1,0 +1,63 @@
+@font-face {
+  font-family: 'Fredoka';
+  src: url('./assets/fonts/Fredoka/Fredoka-VariableFont.ttf') format('truetype');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nunito';
+  src: url('./assets/fonts/Nunito/Nunito-VariableFont_wght.ttf') format('truetype');
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --font-titulo: 'Fredoka', sans-serif;
+  --font-texto: 'Nunito', sans-serif;
+  --fondo-pantalla: #1C252C;
+  --ventanas: #2D3741;
+  --inputs: #4A545D;
+  --text: #eeeeee;
+  --color-azul: #0000FF;
+  --color-amarillo: #FACC15;
+  --color-verde: #22C55E;
+  --color-rosa: #EC4899;
+  --color-rojo: #EF4444;
+  --color-violeta: #8B5CF6;
+  --color-naranja: #F97316;
+  --color-btn-cargar:#007BFF;
+}
+
+button {
+  cursor: pointer;
+  font-family: var(--font-texto);
+}
+
+.contenedor-titulo-volver {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.contenedor-titulo-volver a {
+  position: absolute;
+  left: 10px;
+  cursor: pointer;
+}
+
+.text-error {
+  font-family: var(--font-texto);
+  color: red;
+  font-size: 14px;
+}
