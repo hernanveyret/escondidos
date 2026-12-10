@@ -6,12 +6,15 @@ import { IoMdClose } from "react-icons/io";
 import { FaRegEye } from "react-icons/fa";
 import { FaRegEyeSlash } from "react-icons/fa";
 
+import Loader from './Loader.jsx';
+
 import { crearCuentaEmail } from '../firebase/auth.js'
 import './crearCuenta.css'
 
 const CrearCuenta = () => {
   const [ color, setColor ] = useState(null);
   const [ abrirOjo, setAbrirOjo ] = useState(false);
+  const [ isLoader, setIsLoader ] = useState(false);
 
   useEffect(() => {
     if(color) console.log(color)
@@ -37,7 +40,7 @@ const CrearCuenta = () => {
   } = useForm();
 
   const crear = async (data) => {
-    console.log(data)
+    setIsLoader(true)
 
     if(data.password === data.repetirPassword) {
 
@@ -51,13 +54,15 @@ const CrearCuenta = () => {
       console.log(nuevoJugador);
 
       const res = await crearCuentaEmail(nuevoJugador);
-      console.log(res);
+     if(res.ok){
+      setIsLoader(false)
+     }else{
+      setIsLoader(false)
+     }
 
     }else{
       console.log('La contraseñas no coinciden')
-    }
-
-    
+    }    
   }
 
   return (
@@ -159,7 +164,13 @@ const CrearCuenta = () => {
                   className='btn-cargar'
                   type='submit'
                   >
-                    CARGAR
+                   {
+                    !isLoader 
+                    ?
+                    'CARGAR'
+                    :
+                    <Loader />
+                  }
                 </button>
               </form>
               <Link to='/login'>Volver</Link>

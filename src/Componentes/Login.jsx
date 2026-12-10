@@ -1,16 +1,19 @@
 import React, { useState, useEffect } from 'react';
 import { useForm } from "react-hook-form";
+
 import { IoMdClose } from "react-icons/io";
 import { FaRegEye } from "react-icons/fa";
 import { FaRegEyeSlash } from "react-icons/fa";
 import { Link } from 'react-router-dom';
 
 import { loginConMail } from '../firebase/auth.js'
+import Loader from './Loader.jsx'
 
 import "./login.css";
 
 const Login = () => {
-  const [ abrirOjo, setAbrirOjo ] = useState(false)
+  const [ abrirOjo, setAbrirOjo ] = useState(false);
+  const [ isLoader, setIsLoader ] = useState(false);
  const {
    register,
    reset,
@@ -21,9 +24,14 @@ const Login = () => {
 
  const entrar = async (data) => {
   console.log(data)
+  setIsLoader(true)
 
   const res = await loginConMail(data)
-  console.log(res)
+  if(res.ok){
+    setIsLoader(false)
+  }else{
+    setIsLoader(false)
+  }
  }
 
   return (
@@ -73,8 +81,15 @@ const Login = () => {
           <button
             className='btn-cargar'
             type='submit'
-            >
-            ENTRAR
+            > 
+            {
+              !isLoader 
+              ?
+              'ENTRAR'
+              :
+              <Loader />
+            }
+            
           </button>
         </form>
         <Link to='/registro'>¿ No tenes cuenta ?</Link>
