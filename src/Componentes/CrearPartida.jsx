@@ -93,6 +93,7 @@ useEffect(() => {
 
     console.log(data)
 
+    // Determina cuando se crea una partida, si el codigo ya existe
     if(cu === 'crear')  {
       const nuevoCodigo = data.codigo      
       console.log(partidas);
@@ -136,17 +137,19 @@ useEffect(() => {
       console.log('No se creo la nueva base de datos: ', error)
     }
 
+    
     if(cu=== 'crear'){
       const nuevoJuego = {
       id: crypto.randomUUID(),
       cu: cu,
-      nombre: nombre,
-      color: color,
-      tablero: tablero.flat(), // convierto el arrray en objeto para que lo reconozca firestore
-      ready: true,
-      cantidadAcertadas: 10,
-      pausar: false
+     /* nombre: nombre,*/
+     /* color: color,*/
+     /* tablero: tablero.flat(), // convierto el arrray en objeto para que lo reconozca firestore*/
+     /* ready: true,*/
+     /* cantidadAcertadas: 10,*/
+     /* pausar: false*/
     }
+
     console.log(nuevoJuego)
     try {
       const res = await crearPartida(nuevoJuego, data.codigo)
@@ -161,12 +164,12 @@ useEffect(() => {
       const nuevoJuego = {
       id: crypto.randomUUID(),
       cu: cu,
-      nombre: nombre,
-      color: color,
-      tablero: tablero.flat(), // convierto el arrray en objeto para que lo reconozca firestore
-      ready: true,
-      cantidadAcertadas: 10,
-      pausar: false
+      /*nombre: nombre,*/
+      /*color: color,*/
+      /*tablero: tablero.flat(), // convierto el arrray en objeto para que lo reconozca firestore*/
+      /*ready: true,*/
+      /*cantidadAcertadas: 10,*/
+      /*pausar: false*/
     }
     console.log(nuevoJuego)
     try {

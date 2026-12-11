@@ -103,7 +103,7 @@ function App() {
               setDbPartida((prev) => ({
                 ...prev,
                 [code.codigo]: fullNuevaDbPartidas
-              }))
+              }))             
             });
           })
     
@@ -119,7 +119,7 @@ function App() {
 
   },[partidas])
 
-  /*
+   /*
   useEffect(() => {
     if(dbPartidas)  {
       console.log('Base de datos nueva de las partidas: ', dbPartidas);    
@@ -141,7 +141,9 @@ function App() {
             <Route path="/home" element={<Home db={db}/>}>
               <Route index element={<Main db={db} partidas={partidas} juegosGuardados={juegosGuardados} />} />
               <Route path="crear/:cu" element={ <CrearPartida db={db} idDoc={idDoc} partidas={partidas} setTexto={setTexto} setIsError={setIsError}/>} />
-              <Route path='jugar/:cu/:codigo' element={ <Jugar db={db} partidas={partidas} dbPartidas={dbPartidas}  /> } />
+              <Route path='jugar/:cu/:codigo' element={ <Jugar db={db} partidas={partidas} dbPartidas={dbPartidas} isPausa={isPausa} setIsPausa={setIsPausa
+
+              } /> } />
             </Route>
           </Route>
 

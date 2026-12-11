@@ -85,9 +85,13 @@ export const crearCuentaEmail = async (datosUser) => {
 // Crea la nueva base de datos
 export const nuevaPartida = async ( data, codigo, cu) => {
    const partidaNuevaDiaRef = doc(db,"partidas", codigo, "jugadores", cu );
+   const pausaJuegoRef = doc(db, "partidas", codigo, "jugadores", 'pausa')
   try {
     await setDoc(
             partidaNuevaDiaRef, data, {  merge: true }
+        );
+    await setDoc(
+            pausaJuegoRef,{ pausar: false}, {  merge: true }
         );
         return { ok: true , message:'nueva base de datos creada con exito' }
         
@@ -112,13 +116,27 @@ export const crearPartida = async (data, codigo) => {
 }
 
 export const actualizarPartida = async (codigo, cu, update ) => {
-
+  console.log(update)
   try {
     const juagdaRef = doc(db, 'partidas', codigo,'jugadores', cu );
       await updateDoc(juagdaRef, update);
       return { ok: true, message: 'Actualizacion d ejugada con exito'}
   } catch (error) {
     return { ok: false, message: 'Error al actualizar la jugada:', error}
+  }
+}
+
+export const pausarGame = async (upadate, codigo ) => {
+
+  try {
+    const pausarRef = doc(db, "partidas", codigo, "jugadores", 'pausa')
+    
+    await updateDoc(pausarRef, upadate);
+    
+    return { ok: true, message: 'El juego se pauso correctamente'}
+
+  } catch (error) {
+    return { ok: false, message: 'El juego no se pauso.'}
   }
 }
 
@@ -210,6 +228,13 @@ export const guardarPartida = async (userUID, save ) => {
 }
 
 /* ------------------------------------------------------------------------------------------------------*/
+
+
+
+
+
+
+
 
 export const agregarProducto = async ( userUID, nuevoProducto ) => {
   //console.log(nuevoProducto)

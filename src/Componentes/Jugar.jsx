@@ -1,18 +1,34 @@
 import React, { useState, useEffect }  from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { actualizarPartida } from '../firebase/auth.js';
+import { actualizarPartida, pausarGame } from '../firebase/auth.js';
 import { IoMdArrowBack } from "react-icons/io";
 import { IoMdPause } from "react-icons/io";
+import { FaPlay } from "react-icons/fa";
 import Cruz from './Cruz.jsx';
 import Fantasmas from './Fantasmas.jsx';
 import './jugar.css';
 
-const Jugar = ({ db, partidas, dbPartidas }) => {
+const Jugar = ({ db, partidas, dbPartidas, isPausa, setIsPausa }) => {
   
   const { cu, codigo } = useParams();
   const [ jugadorActivo, setJugadorActivo] = useState([]);
   const [ rival, setRival ] = useState([]);
   const [ tablero, setTablero ] = useState([]);
+  
+
+   useEffect(() => {
+    if(dbPartidas){
+      //console.log(dbPartidas)
+      //console.log(dbPartidas[codigo]?.crear.pausar)
+      //console.log(dbPartidas[codigo]?.unir.pausar)    
+      console.log(dbPartidas[codigo]?.pausa.pausar)    
+    
+    }
+  },[dbPartidas])
+
+  useEffect(() => {
+    if(isPausa) console.log('pausa desde firestore: ', isPausa)
+  }, [isPausa])
  
   useEffect(() => {
     //if(db) console.log(db)
@@ -20,17 +36,23 @@ const Jugar = ({ db, partidas, dbPartidas }) => {
 
    useEffect(() => {
 
-    if(Object.keys(dbPartidas).length > 0) {           
+    if(Object.keys(dbPartidas).length > 0) {       
+      
+      const pause = dbPartidas[codigo]?.pausa.pausar
+      setIsPausa(pause)
 
       if(cu === 'crear'){
         const creador = dbPartidas[codigo]?.crear
         const unido = dbPartidas[codigo]?.unir
+        
         setJugadorActivo(creador);
-        setRival(unido)       
+        setRival(unido);
+        
 
         }else{
           const creador = dbPartidas[codigo]?.crear
           const unido = dbPartidas[codigo]?.unir
+          
           setJugadorActivo(unido)
           setRival(creador);    
           
@@ -50,7 +72,7 @@ useEffect(() => {
       cu: rival.cu,
       nombre: rival.nombre,
       tablero: rival.tablero,
-      cantidadAcertadas: rival.cantidadAcertadas
+      cantidadAcertadas: rival.cantidadAcertadas,
     };
 
     try {
@@ -110,9 +132,18 @@ if(conteo.marcianito === true){
 setTablero(updateTablero);
 }
 
-const pausarJuaego = () => {
+const pausarJuaego = async () => {
   console.log(cu)
   console.log(codigo)
+  console.log(isPausa)
+try {  
+    const res = await pausarGame ({ pausar: !isPausa }, codigo);
+    console.log(res)
+} catch (error) {
+  console.log('Error, no se pauso el juego');
+}
+
+
 }
   return (
     <div className='contenedor-jugar'>     
@@ -178,7 +209,9 @@ const pausarJuaego = () => {
                     fila.map((casillero, colIndex) => (
                       <div
                         key={casillero.id}
+                        
                         onClick={() => {
+                          !isPausa && 
                           !casillero.estado &&
                             colIndex > 0 && filaIndex > 0 && marcar(casillero.id, casillero, cu)
                         }}
@@ -210,14 +243,28 @@ const pausarJuaego = () => {
             }
 
       </div>
-      <button
+      {
+        isPausa 
+        ?
+          <button
+            type='button'
+            className='btn-reanudar'
+            onClick={() => { pausarJuaego()}}
+          >
+            <FaPlay />
+            REANUDAR
+          </button>
+        :
+        <button
         type='button'
-        className='btn-pausa'
-        onClick={() => { pausarJuaego()}}
-      >
-        <IoMdPause />
-        PAUSA
-      </button>
+            className='btn-pausa'
+            onClick={() => { pausarJuaego()}}
+         >
+           <IoMdPause />
+            PAUSA
+          </button>
+      }
+      
     </div>
   )
 };
