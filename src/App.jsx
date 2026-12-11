@@ -9,6 +9,7 @@ import Home from './Componentes/Home';
 import Main from './Componentes/Main';
 import Jugar from './Componentes/Jugar.jsx';
 import CrearPartida from './Componentes/CrearPartida';
+import Error from './Componentes/Error.jsx';
 import { RutaPrivada, RutaPublica } from './Componentes/Rutas';
 
 import './App.css'
@@ -21,6 +22,8 @@ function App() {
   const [ juegosGuardados, setJuegosGuardados ] = useState([]);
   const [ idDoc, setIdDoc ] = useState(null);
   const [ isPausa, setIsPausa ] = useState(null);
+  const [ isError, setIsError ] = useState(false);
+  const [ texto, setTexto ] = useState('');
 
 
   useEffect(() => {
@@ -129,11 +132,15 @@ function App() {
 */
   return (
     <div className="contenedor-escondidos">
+      {
+        isError &&
+          <Error texto={texto} setTexto={setTexto} setIsError={setIsError}/>
+      }
       <Routes>
          <Route element={<RutaPrivada />}>
             <Route path="/home" element={<Home db={db}/>}>
               <Route index element={<Main db={db} partidas={partidas} juegosGuardados={juegosGuardados} />} />
-              <Route path="crear/:cu" element={ <CrearPartida db={db} idDoc={idDoc} />} />
+              <Route path="crear/:cu" element={ <CrearPartida db={db} idDoc={idDoc} partidas={partidas} setTexto={setTexto} setIsError={setIsError}/>} />
               <Route path='jugar/:cu/:codigo' element={ <Jugar db={db} partidas={partidas} dbPartidas={dbPartidas}  /> } />
             </Route>
           </Route>

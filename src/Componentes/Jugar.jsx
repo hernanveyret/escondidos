@@ -84,10 +84,6 @@ useEffect(() => {
     }
   },[rival, jugadorActivo])
 
-  useEffect(() => {
-    //if(tablero) console.log(tablero)
-  },[tablero])
-
 const marcar = async (id, estado, cu)=> {
 const conteo = rival.tablero.find(t => t.id === id)
 const updateTablero = tablero.map(fila =>
@@ -119,12 +115,7 @@ const pausarJuaego = () => {
   console.log(codigo)
 }
   return (
-    <div className='contenedor-jugar'>
-      
-        {         
-           Object.keys(dbPartidas[codigo] || {}).length === 1 &&
-           <h2>Falta un jugador...</h2>          
-        }
+    <div className='contenedor-jugar'>     
         <div
           className='contenedor-codigo'
         > 

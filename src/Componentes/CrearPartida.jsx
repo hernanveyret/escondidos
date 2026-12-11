@@ -6,7 +6,7 @@ import { IoMdArrowBack } from "react-icons/io";
 import Fantasmas from './Fantasmas';
 import './crearPartida.css';
 
-const CrearPartida = ( { db, idDoc} ) => {
+const CrearPartida = ( { db, idDoc, partidas, setTexto, setIsError } ) => {
   const navigate = useNavigate();
   const { cu } = useParams();
   //console.log(cu)
@@ -90,7 +90,20 @@ useEffect(() => {
 },[tablero])
 
   const crear = async (data) => {
+
     console.log(data)
+
+    if(cu === 'crear')  {
+      const nuevoCodigo = data.codigo      
+      console.log(partidas);
+      const part = partidas.some(p => p.codigo === nuevoCodigo)
+      if(part === true) {
+        setTexto('EL codigo ya existe, ingrese otro.');
+        setIsError(true);
+       console.log('La partida ya existe, cree otra') 
+        return
+      }
+    }
 
     const guardarJuego = {
       id: crypto.randomUUID(),
@@ -169,6 +182,7 @@ useEffect(() => {
     
     
     reset()
+    
   }
 
    

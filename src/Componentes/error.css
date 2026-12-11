@@ -1,0 +1,60 @@
+.contenedor-error {
+  width: 100%;
+  height: auto;
+  background: rgb(250, 84, 84);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  color: white;
+  font-family: var(--font-texto);
+  transition: 0.2s;
+  animation: fadeIn 0.3s ease forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.contenedor-error p {
+  display: flex;
+  gap: 7px;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.contenedor-error p:nth-child(2){
+  color: black;
+  font-size: 18px;
+}
+
+.contenedor-error p:nth-child(1){
+  font-size: 16px;
+}
+.contenedor-error div {
+  display: flex;
+  flex-wrap: wrap;
+  padding-left: 25px;
+  width: 90%;
+}
+
+.btn-cerrar-error {
+  border: none;
+  background: transparent;
+  position: absolute;
+  right: 10px;
+  top: 5px;
+}
