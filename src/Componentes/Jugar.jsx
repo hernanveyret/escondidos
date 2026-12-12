@@ -4,6 +4,7 @@ import { actualizarPartida, pausarGame } from '../firebase/auth.js';
 import { IoMdArrowBack } from "react-icons/io";
 import { IoMdPause } from "react-icons/io";
 import { FaPlay } from "react-icons/fa";
+import ModalResultado from './ModalResultado';
 import Cruz from './Cruz.jsx';
 import Fantasmas from './Fantasmas.jsx';
 import './jugar.css';
@@ -21,18 +22,10 @@ const Jugar = ({ db, partidas, dbPartidas, isPausa, setIsPausa }) => {
       //console.log(dbPartidas)
       //console.log(dbPartidas[codigo]?.crear.pausar)
       //console.log(dbPartidas[codigo]?.unir.pausar)    
-      console.log(dbPartidas[codigo]?.pausa.pausar)    
+      //console.log(dbPartidas[codigo]?.pausa.pausar)    
     
     }
   },[dbPartidas])
-
-  useEffect(() => {
-    if(isPausa) console.log('pausa desde firestore: ', isPausa)
-  }, [isPausa])
- 
-  useEffect(() => {
-    //if(db) console.log(db)
-  },[db])
 
    useEffect(() => {
 
@@ -43,19 +36,14 @@ const Jugar = ({ db, partidas, dbPartidas, isPausa, setIsPausa }) => {
 
       if(cu === 'crear'){
         const creador = dbPartidas[codigo]?.crear
-        const unido = dbPartidas[codigo]?.unir
-        
+        const unido = dbPartidas[codigo]?.unir        
         setJugadorActivo(creador);
-        setRival(unido);
-        
-
+        setRival(unido); 
         }else{
           const creador = dbPartidas[codigo]?.crear
-          const unido = dbPartidas[codigo]?.unir
-          
+          const unido = dbPartidas[codigo]?.unir          
           setJugadorActivo(unido)
-          setRival(creador);    
-          
+          setRival(creador);        
         }          
     }
   },[dbPartidas]),  
@@ -105,8 +93,32 @@ useEffect(() => {
     }
     }
   },[rival, jugadorActivo])
+/*
+useEffect(() => {
+  if(jugadorActivo || rival ){
+     console.log('jugador activo: ', jugadorActivo?.nombre, jugadorActivo?.cantidadAcertadas)
+     console.log('jugador rival: ', rival?.nombre, rival?.cantidadAcertadas)
+  }
+},[jugadorActivo,rival])
+*/
+const revisarJugada = () => {
+  if(jugadorActivo || rival ){
+     console.log('jugador activo: ', jugadorActivo?.nombre, jugadorActivo?.cantidadAcertadas)
+     console.log('jugador rival: ', rival?.nombre, rival?.cantidadAcertadas)
 
-const marcar = async (id, estado, cu)=> {
+     if(jugadorActivo?.cantidadAcertadas === 0 ) {
+        console.log('Gano: ', rival?.nombre)
+        pausarJuaego()
+      
+     }else if(rival?.cantidadAcertadas === 0){
+      console.log('Gano: ', jugadorActivo?.nombre)
+      pausarJuaego()
+     }
+    }
+}
+  
+
+const marcar = async (id)=> {
 const conteo = rival.tablero.find(t => t.id === id)
 const updateTablero = tablero.map(fila =>
   fila.map(casillero =>
@@ -130,12 +142,12 @@ if(conteo.marcianito === true){
   }))
 }
 setTablero(updateTablero);
+
+revisarJugada()
 }
 
 const pausarJuaego = async () => {
-  console.log(cu)
-  console.log(codigo)
-  console.log(isPausa)
+ 
 try {  
     const res = await pausarGame ({ pausar: !isPausa }, codigo);
     console.log(res)
@@ -145,8 +157,19 @@ try {
 
 
 }
+
+/*
+useEffect(() => {
+  if(dbPartidas) console.log(`Partida ${codigo} creada: `, dbPartidas[codigo])
+  if(dbPartidas) console.log(`Partida ${codigo}: `, dbPartidas[codigo]?.[cu])
+},[dbPartidas])
+*/
+
+
   return (
     <div className='contenedor-jugar'>     
+
+      <ModalResultado />
         <div
           className='contenedor-codigo'
         > 

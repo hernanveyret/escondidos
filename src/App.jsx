@@ -119,17 +119,18 @@ function App() {
 
   },[partidas])
 
-   /*
+
   useEffect(() => {
     if(dbPartidas)  {
-      console.log('Base de datos nueva de las partidas: ', dbPartidas);    
-      console.log('cantidad de partidas en la nueva db: ',  Object.keys(dbPartidas).length)
-      console.log('cantidad de jugadores en una partida: ', Object.keys(dbPartidas[12345] || {}).length)
-      console.log('Una patida: ', dbPartidas[12345]?.crear.jugadores)
+      //console.log('Base de datos nueva de las partidas: ', dbPartidas);    
+      //console.log('cantidad de partidas en la nueva db: ',  Object.keys(dbPartidas).length)
+      //console.log('cantidad de jugadores en una partida: ', Object.keys(dbPartidas[12345] || {}).length)
+      //console.log('Una patida: ', dbPartidas[12345]?.crear.jugadores)
+      //console.log('Una patida: ', dbPartidas)
     }
       
   },[dbPartidas])
-*/
+
   return (
     <div className="contenedor-escondidos">
       {

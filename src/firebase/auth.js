@@ -86,12 +86,16 @@ export const crearCuentaEmail = async (datosUser) => {
 export const nuevaPartida = async ( data, codigo, cu) => {
    const partidaNuevaDiaRef = doc(db,"partidas", codigo, "jugadores", cu );
    const pausaJuegoRef = doc(db, "partidas", codigo, "jugadores", 'pausa')
+   const ganadorJuegoRef = doc(db, "partidas", codigo, "jugadores", 'ganador')
   try {
     await setDoc(
             partidaNuevaDiaRef, data, {  merge: true }
         );
     await setDoc(
             pausaJuegoRef,{ pausar: false}, {  merge: true }
+        );
+    await setDoc(
+            ganadorJuegoRef,{ ganador: false, cu: ''}, {  merge: true }
         );
         return { ok: true , message:'nueva base de datos creada con exito' }
         
@@ -116,7 +120,7 @@ export const crearPartida = async (data, codigo) => {
 }
 
 export const actualizarPartida = async (codigo, cu, update ) => {
-  console.log(update)
+  
   try {
     const juagdaRef = doc(db, 'partidas', codigo,'jugadores', cu );
       await updateDoc(juagdaRef, update);

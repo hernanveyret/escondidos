@@ -1,0 +1,133 @@
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(0, 5, 25, 0.85);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+}
+
+.modal-resultado {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  background: #07142e;
+  border: 2px solid #17458e;
+  border-radius: 20px;
+  padding: 30px 24px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+.modal-resultado h1 {
+  font-size: 2.4rem;
+  margin: 10px 0;
+  font-weight: 900;
+}
+
+.modal-resultado h3 {
+  color: white;
+  font-size: 1.15rem;
+  margin: 15px 0 8px;
+}
+
+.modal-resultado p {
+  color: #9bb9ed;
+  margin-bottom: 25px;
+}
+
+.victoria h1 {
+  color: #facc15;
+  text-shadow: 0 0 15px rgba(250, 204, 21, 0.4);
+}
+
+.derrota h1 {
+  color: #f97316;
+  text-shadow: 0 0 15px rgba(249, 115, 22, 0.4);
+}
+
+.modal-ilustracion {
+  position: relative;
+  margin: 0 auto 15px;
+  width: 160px;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-ilustracion span {
+  font-size: 100px;
+  animation: flotar 2.5s ease-in-out infinite;
+}
+
+.estrellas {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  font-size: 23px;
+  animation: girar 5s linear infinite;
+}
+
+.modal-botones {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-botones a {
+  text-decoration: none;
+  padding: 15px;
+  border-radius: 14px;
+  font-weight: bold;
+  transition: transform 0.2s, filter 0.2s;
+}
+
+.modal-botones a:hover {
+  transform: scale(1.03);
+  filter: brightness(1.15);
+}
+
+.btn-revancha {
+  background: #22c55e;
+  color: #05200e;
+}
+
+.btn-inicio {
+  border: 2px solid #5689dc;
+  color: white;
+  background: transparent;
+}
+
+@keyframes flotar {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes girar {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-resultado {
+    padding: 25px 18px;
+  }
+
+  .modal-resultado h1 {
+    font-size: 2rem;
+  }
+}
